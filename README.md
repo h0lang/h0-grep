@@ -1,25 +1,30 @@
 # h0-grep
 
-**An 18.8 KB static literal text search CLI written in 12 lines (1.1 KB) of pure [H0](https://github.com/h0lang/h0) — 10.5× smaller than GNU `grep`, 0.86 ms cold start, 313.8 MiB/s throughput.**
+**An 18.8 KB static literal fixed-string search CLI written in 12 lines (1.1 KB) of pure [H0](https://github.com/h0lang/h0) — 10.5× smaller than GNU `grep`, 0.30 ms cold start, and 564 KB peak RAM.**
 
 [![h0-grep CI](https://github.com/h0lang/h0-grep/actions/workflows/ci.yml/badge.svg)](https://github.com/h0lang/h0-grep/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/h0lang/h0-grep?label=release)](https://github.com/h0lang/h0-grep/releases/latest)
 [![Built with H0](https://img.shields.io/badge/built%20with-H0%20Tape-ff4e7f)](https://h0lang.com)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 
-`h0-grep` compiles 12 lines of pure H0 (`src/h0-grep.h0`, 1,178 bytes) into a single **18.8 KB static Linux ELF64** (or **30.0 KB Windows PE**) binary with **zero external dependencies** and byte-for-byte output compatibility with `grep -Fn`.
+`h0-grep` compiles 12 lines of pure H0 (`src/h0-grep.h0`, 1,178 bytes) into a single **18.8 KB static Linux ELF64** (or **30.0 KB Windows PE**) binary with **zero external dependencies** and byte-for-byte output compatibility with `grep -Fn` (literal fixed-string matching with optional line numbers).
+
+> Prebuilt Linux x64 and Windows x64 binaries are attached to [GitHub Releases](https://github.com/h0lang/h0-grep/releases/latest).
 
 ---
 
 ## Measured Benchmarks (54.00 MiB Server Log · 5,500 Exact Matches · Debian Linux x86-64)
 
+All runs write matched output to a real file (avoiding `/dev/null` short-circuiting). Wall time (median of 7 runs; 15 for cold start) and true peak memory (`ru_maxrss`) are measured directly via a tiny C `vfork`+`wait4` harness.
+
 | Metric | **h0-grep** *(12 lines H0)* | GNU `grep` *(C + AVX2/BMH)* | Python 3.9 | Node.js v22 |
 | --- | ---: | ---: | ---: | ---: |
 | **Static binary / runtime size** | **18.8 KB static** | 198.3 KB *(10.5× larger)* | ~50+ MB | ~100+ MB |
-| **Cold start (small file `-Fn`)** | **0.86 ms** *(1.0×)* | 2.34 ms *(2.72× slower)* | 76.16 ms *(88×)* | 171.73 ms *(199×)* |
-| **54 MiB scan (`-Fn ERROR`)** | **172.1 ms** *(313.8 MiB/s)* | 2.4 ms *(glibc AVX2/BMH)* | 498.6 ms *(2.90× slower)* | 1,519.6 ms *(8.83× slower)* |
-| **Peak memory (RSS)** | **7.4 MB** | 7.4 MB | 7.4 MB | 147.7 MB *(20× more RAM)* |
+| **Cold start (small file `-Fn`)** | **0.30 ms** *(**560 KB** RSS)* | 1.14 ms *(3.8× · 1.89 MB)* | 71.70 ms *(239× · 7.15 MB)* | 228.30 ms *(761× · 42.4 MB)* |
+| **54 MiB scan (`-Fn ERROR`)** | **807.9 ms** *(66.8 MiB/s)* | 80.9 ms *(667.8 MiB/s)* | 1,109.8 ms *(48.7 MiB/s · 1.37×)* | 1,442.2 ms *(37.4 MiB/s · 1.78×)* |
+| **Peak memory (true `vfork` RSS)** | **564 KB** *(0.55 MB)* | 2,008 KB *(1.96 MB · 3.6×)* | 7,272 KB *(7.10 MB · 12.9×)* | 152,108 KB *(148.5 MB · **270×**)* |
 
-> Transparent note: GNU `grep` combines Boyer-Moore-Horspool skipping with hand-tuned glibc AVX2 `memchr`, making it unbeatable on large hot-cache files. `h0-grep` showcases what **12 lines / 1.1 KB of zero-dependency H0** delivers: **18.8 KB static footprint**, **2.7× faster cold start than GNU `grep`**, and **313.8 MiB/s** (2.9× faster than Python, 8.8× faster than Node.js at 20× lower RSS).
+> Transparent note: GNU `grep` combines Boyer-Moore-Horspool skipping with hand-tuned glibc AVX2 `memchr`, making it ~10× faster on multi-megabyte hot-cache scans. `h0-grep` is a literal fixed-string (`-F`, `-n`) showcase demonstrating what **12 lines / 1.1 KB of zero-dependency H0** achieves: an **18.8 KB static binary**, **564 KB peak RSS** (3.6× less RAM than GNU `grep`, 270× less than Node.js), **3.8× faster cold start than GNU `grep`**, and faster 54 MiB scanning than Python and Node.js.
 
 ---
 
