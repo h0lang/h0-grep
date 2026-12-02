@@ -1,12 +1,143 @@
->+137gq
-0 aM4096 b1 c0 W1	6 c:a4	ba ?Gc-수	1.:usage d:gop	Va0c ?!d' +b1 ?Ed2	2 c:a4	ba ' ?Gc-수	1.:usage [:fb	Va0c	10	1	0 .:usage dM8192 Y할Va0cd :gargs	Va0cd+b1
-1-gop'a ?!Za.0 ?EZa2	4 b\B2a0 ?Eb11565.2 ?OEb17965Eb28205.1 .0 ?EZa3	2 b\B2a0 ?AEBa0	45OAEb17965EBa2	110AEb28205EBa2	70.1 0
-0-usage Y:ew	\b"usage: grep [-Fn] [--] PATTERN [FILE ...]\n" 2
-3-gargs'ab dM4096 e:a4	cd ?Ee-수	1.:gfile	ab\b"" f1 WDe-수	1	7 ?Ee수.:usage g2 ?!e	1	1 Y:gerror	\b"" g:gfile	abVd0e ?Eg2f2 ?A!gDf2f0 +c1 e:a4	cd f
-3-gfile'abc dM65568 e0 ?O!ZcAEZc1EBc0	45	1	1 e왔d0 e웠dc0 ?e.:gerror	c f:gscan	abd e증d ?OeEf2.:gerror	c f
-1-gerror'a Y:ew	\b"grep: I/O failed " Y:ew	a Y:ew	\b"\n" 2
-3-gscan'ab"c dM16 e:glines	abcd f\B8d0 ?Af!:m1	f\B8d8.2 e
-4-glines'ab"cd e1 f1 W1	8 g:gnext	cd ?Eg수.2 ?!g.f h\!\B8d0g iEBh-g1	10 j에Vh0-giab ?Dj수	3 k:gemit	he ?k.2 f0 +e1 f
-2-gemit'a cM21 d식cb Xcd58 e져Vc0+d1a ?De++d1Za.2 ?DBa-Za1	10.D:wr	\b"\n"1 0
-2-gnext"ab c\B8b0 d\B8b8 e0 W1	7 ?Eed	3 c:ggrow	b ?!c.수 d\B8b8 f\!cd g0 Kfe	1 g튀ai10 ?Eg수.수 +eg ?O!gO<edEBf-e1	10.e e
-1-ggrow"a b\B8a0 c\B8a8 ?Gc67108864.0 d\i!c65536Sc1 e:m0	d ?!e.0 ?b	4 f\!ed g\!bc Kfc	1 ]hg ?!:m1	bc	2 Y:m1	ed .0 \Q8a0e \Q8a8d e
+>+1347aghqw
+# Append std/regex-search.h0 and std/git-glob.h0.
+# Options: flags 0, limit 8, before 16, after 24, patterns 32/40, operands 48/56,
+# compiled matcher 64, operand count 72, pattern count 80, label 88, argv index 96,
+# matcher kind 104, explicit patterns 112, include/exclude/exclude-dir 120/136/152,
+# options ended 168, output-group flag address 176, custom separator 184, directory walk state 192.
+0 aM200 \Q8a8	수 b:gr_args	a ?Eb3.0 ?b.2 b:gr_compile	a ?b.2 :gr_files	a
+1-gr_args"a bM32768 \Q8a96	1 W1( c:gr_parse_next	ab ?Ec4 ' ?c.c ) :gr_infer	a
+2-gr_parse_next"ab c\B8a96 d:a4	cb ?Ed-수	1.4 ?Ed수.:gr_error	a\b"cannot read argument"\b"" :gr_token	Vb0dac
+3-gr_token'a"b ?A!\B8b168:eqb	a\b"--"( \Q8b168	1 \Q8b96+c1 .0 ) ?AA!\B8b168>Za1EBa0	45( d0 ?EBa1	45	1	1 d:gr_long	ab d:gr_short	ab \Q8b96+1\B8b96 .d ) d0 Kb48	1 d:gr_add	af ?!d.2 \Q8b72+1\B8b72 \Q8b96+c1 0
+1-gr_infer"a b\B8a48 ?\B8a112.0 ?!b.:gr_usage	2 c\!b16 d\B8c0 \Q8a48d \Q8a72-\B8a72	1 ?!d \Q8a56	0 e\!+b16\B8c8 f:gr_patterns	ea ?!f.2 Y:m1	b+16\B8c8 0
+2-gr_short'a"b ?AGBa1	48LBa1	57.:gr_value	\va1b67 c1 W<cZa( dBac e:gr_switch	bd ?Ge2.e ?e( ?!:gr_needs	d.:gr_bad_opt	ab .:gr_arg	\va+c1bd ) +c1 ) 0
+2-gr_long'a"b c2 WA<cZaDBac61 +c1 d:gr_long_id	Va2c ?!d.:gr_bad_opt	ab ?<cZa( ?!OEd266:gr_needs	d.:gr_bad_opt	ab .:gr_value	Va+c1Zabd ) e:gr_switch	bd ?De1.e ?!:gr_needs	d.:gr_bad_opt	ab :gr_arg	Va0	0bd
+1-gr_long_id'a ?:eqb	a\b"basic-regexp".71 ?:eqb	a\b"extended-regexp".69 ?:eqb	a\b"fixed-strings".70 ?:eqb	a\b"perl-regexp".80 ?:eqb	a\b"regexp".101 ?:eqb	a\b"file".102 ?:eqb	a\b"ignore-case".105 ?:eqb	a\b"no-ignore-case".257 ?:eqb	a\b"invert-match".118 ?:eqb	a\b"word-regexp".119 ?:eqb	a\b"line-regexp".120 ?:eqb	a\b"line-number".110 ?:eqb	a\b"byte-offset".98 ?:eqb	a\b"with-filename".72 ?:eqb	a\b"no-filename".104 ?:eqb	a\b"count".99 ?:eqb	a\b"files-with-matches".108 ?:eqb	a\b"files-without-match".76 ?:eqb	a\b"quiet".113 ?:eqb	a\b"silent".113 ?:eqb	a\b"only-matching".111 ?:eqb	a\b"no-messages".115 ?:eqb	a\b"recursive".114 ?:eqb	a\b"dereference-recursive".82 ?:eqb	a\b"null-data".122 ?:eqb	a\b"null".90 ?:eqb	a\b"text".97 ?:eqb	a\b"max-count".109 ?:eqb	a\b"before-context".66 ?:eqb	a\b"after-context".65 ?:eqb	a\b"context".67 ?:eqb	a\b"label".258 ?:eqb	a\b"include".259 ?:eqb	a\b"exclude".260 ?:eqb	a\b"exclude-dir".261 ?:eqb	a\b"binary-files".262 ?:eqb	a\b"directories".263 ?:eqb	a\b"help".264 ?:eqb	a\b"version".265 ?:eqb	a\b"color".266 ?:eqb	a\b"colour".266 ?:eqb	a\b"line-buffered".267 ?:eqb	a\b"group-separator".268 ?:eqb	a\b"no-group-separator".269 ?:eqb	a\b"exclude-from".270 ?:eqb	a\b"devices".68 ?:eqb	a\b"initial-tab".84 ?:eqb	a\b"binary".85 0
+2-eqb'ab AEZaZb:pb	ab
+1-gr_needs OOOOOOOOOOEa101Ea102Ea109Ea65Ea66Ea67AGa258La263Ea268Ea270Ea68Ea100
+2-gr_switch"a c\B8a0 ?OOEb70Eb69Eb71( d\B8a104 ?ADd0Ddb.:gr_error	a\b"conflicting matchers"\b"" \Q8a104b .0 ) ?Eb80.:gr_error	a\b"PCRE is unavailable"\b"" ?Eb264( Y:gr_usage	0 .3 ) ?OEb265Eb86( Y:wr	\b"h0-grep 0.2.0\n" .3 ) ?Eb266( \Q8a0&c~4194304 .0 ) ?Eb269( \Q8a0|c	33554432 .0 ) ?Eb85.0 ?Eb121 b105 ?Eb114 c&c~8519680 ?Eb82 c&c~8388608 ?Eb267.0 ?Eb257( \Q8a0&c~4 .0 ) ?Eb72 c&c~512 ?Eb104 c&c~256 ?Eb108 c&c~4096 ?Eb76 c&c~2048 ?OEb97Eb73 c&c~3145728 d:gr_flag	b ?!d.1 \Q8a0|cd 0
+1-gr_flag ?Ea105.4 ?Ea118.8 ?Ea119.16 ?Ea120.32 ?Ea110.64 ?Ea98.128 ?Ea72.256 ?Ea104.512 ?Ea99.1024 ?Ea108.2048 ?Ea76.4096 ?Ea113.8192 ?Ea111.16384 ?Ea115.32768 ?Ea114.65536 ?Ea82.196608 ?Ea122.262144 ?Ea90.524288 ?Ea97.1048576 ?Ea73.2097152 ?Ea84.536870912 0
+3-gr_arg'a"b ?Za.:gr_value	abc dM32768 e+1\B8b96 f:a4	ed ?Gf-수	1.:gr_error	b\b"option requires an argument"\b"" \Q8b96e :gr_value	Vd0fbc
+3-gr_value'a"b ?Ec101( \Q8b112	1 d:gr_patterns	ab .!d ) ?Ec102( \Q8b112	1 .:gr_patfile	ab0 ) ?Ec270.:gr_patfile	ab1 ?Ec68( ?:eqb	a\b"skip"( \Q8b0|&\B8b0~268435456	134217728 .0 ) ?:eqb	a\b"read"( \Q8b0|&\B8b0~134217728	268435456 .0 ) .:gr_error	b\b"invalid devices mode "a ) ?OEc258Ec268( d+8Za e:m0	d ?!e.2 f\!ed \Q8f0Za Kf8	1 Y:b2	ah ?Ec258	1	1 \Q8b88e \Q8b184e .0 ) ?AGc259Lc261.:gr_add_rule	ab-c259 ?Ec262( d\B8b0 e:dum	a ?!e.:gr_error	b\b"invalid binary-files mode "a \Q8b0|&d~3145728S-e1	20 .0 ) ?OEc263Ec100( ?:eqb	a\b"recurse".:gr_switch	b114 ?:eqb	a\b"skip"( \Q8b0|&\B8b0~196608	8388608 .0 ) ?:eqb	a\b"read"( \Q8b0&\B8b0~8585216 .0 ) .:gr_error	b\b"invalid directories mode "a ) ?Ec266( ?:eqb	a\b"always"( \Q8b0|\B8b0	4194304 .0 ) ?O:eqb	a\b"never":eqb	a\b"auto"( \Q8b0&\B8b0~4194304 .0 ) .:gr_error	b\b"invalid color mode "a ) ?!OOOEc65Ec66Ec67Ec109.2 d:gr_num	a ?OEd수!Za.:gr_error	b\b"invalid numeric argument "a ?Ec109( \Q8b8d .0 ) ?>d4096.:gr_error	b\b"context exceeds 4096 lines"\b"" \Q8b0|\B8b0	16777216 ?Dc65 \Q8b16d ?Dc66 \Q8b24d 0
+1-dum'a ?:eqb	a\b"binary".1 ?:eqb	a\b"text".2 ?:eqb	a\b"without-match".3 0
+1-gr_num'a b0 @Za( d-Bac48 ?>d9.수 ?>b1844674407370955161.수 ?AEb1844674407370955161>d5.수 b+*b10d ) b
+2-gr_add'a"b c+16Za d:m0	c ?!d.0 e\!dc \Q8e0	0 \Q8e8Za Ke16	1 Y:b2	ag f\B8b8 ?f( g\!f8 \Q8g0d ) ?!f \Q8b0d \Q8b8d 1
+2-gr_patterns'a"b c0 d0 W1( ?G\B8b80	4096.0 d:gr_byte	ac10 e0 Kb32	1 e:gr_add	Vacdg ?!e.0 \Q8b80+1\B8b80 ?EdZa.1 c+d1 ) 0
+3-gr_byte'a ?>bZa.Za [:fb	\vabc	1	0 .+bd Za
+2-gr_bad_opt'a"b :gr_error	b\b"unknown option "a
+3-gr_error'abc Y:ew	\b"h0-grep: " Y:ew	b Y:ew	c Y:ew	\b"\n" 2
+3-gr_file_error'abc ?&\B8a0	32768.2 :gr_error	abc
+1-gr_usage b\b"usage: h0-grep [OPTIONS] PATTERN [FILE ...]\n  -G -E -F      basic, extended, or fixed patterns\n  -e PATTERN    add a pattern   -f FILE  read patterns\n  -i -v -w -x   ignore case, invert, word, whole line\n  -n -b -H -h   line, byte offset, force or hide filename\n  -o -c -l -L   matches only, count, list matching or other files\n  -q -s -m NUM  quiet, suppress file errors, limit matches\n  -A/-B/-C NUM  after, before, or both types of context\n  -r -R         recurse, optionally follow links\n  -d ACTION     handle directories   -D ACTION  handle devices\n  -a -I -z -Z   text, skip binary, NUL records, NUL filenames\n  -T            align prefixes with a tab\n  --include=GLOB --exclude=GLOB --exclude-from=FILE --exclude-dir=GLOB\n  --color=WHEN --label=LABEL --version --help\n" ?a( Y:ew	b .2 ) Y:wr	b 0
+
+# Pattern files contain one pattern per LF, with no extra pattern for a final LF.
+3-gr_patfile'a"b dM65568 e:gr_open	ad ?e.:gr_error	b\b"cannot read pattern file "a fM16 g:gr_patlines	bdfc Y:gr_release	f Y:s3	d ?g.:gr_error	b\b"cannot read pattern file "a 0
+4-gr_patlines"abc W1( e:gr_next	bc10 ?Ee수.2 ?!e.0 f\!\B8c0e gEBf-e1	10 h0 ?d	1	1 h:gr_pat_exclude	Vf0-ega h:gr_patterns	Vf0-ega ?!h.2 ) 0
+2-gr_open'a"b ?O!Za:eqb	a\b"-".:sd	b0 :s0	ba0
+1-gr_release'a b\B8a0 ?b.:m1	b\B8a8 0
+3-gr_next"ab d\B8b0 e\B8b8 f0 W1( ?Efe( d:gr_grow	b ?!d.수 e\B8b8 ) g\!de h0 Kgf	1 h:s8	ajc ?Eh수.수 +fh ?O!hO<feEBg-f1c.f ) f
+1-gr_grow"a b\B8a0 c\B8a8 ?Gc67108864.0 d\i!c65536Sc1 e:m0	d ?!e.0 ?b( f\!ed g\!bc Kfc	1 ]hg ?!:m1	bc( Y:m1	ed .0 ) ) \Q8a0e \Q8a8d e
+
+# Matchers are linked records with two lengths followed by the program and its auxiliary data.
+1-gr_compile"a b\B8a32 ?!b.0 ?E\B8a104	70.:gr_compile_fixed	ab cM1048576 dM163840 eM524288 Wb( f\!b16 g\!+b16\B8f8 ?>Zg65536.:gr_error	a\b"regular expression exceeds 65536 bytes"\b"" hM+64SZg3 i:gr_normalize	ghE\B8a104	69 ?Ei수.:gr_error	a\b"unsupported regular expression "g j:gr_rx_compile	Vh0icde ?Ej수.:gr_error	a\b"invalid regular expression "g \Q8c24|4S:gr_regex_bounds	Vh0i3 k:gr_store	Vc0jVe0\B8e0a ?!k.2 b\B8f0 ) 0
+2-gr_compile_fixed"a Wb( c\!b16 d\!+b16\B8c8 ?>Zd65536.:gr_error	a\b"fixed pattern exceeds 65536 bytes"\b"" eM+2SZd1 Y:bs	de f:gr_store	dea ?!f.2 b\B8c0 ) 0
+3-gr_store'ab"c d++24ZaZb e:m0	d ?!e.0 f\!ed \Q8f0\B8c64 \Q8f8Za \Q8f16Zb Kf24	1 KhZa	1 ]ia Kf+24Za	1 ]hb \Q8c64e 1
+3-gr_normalize'a"b d0 e0 f0 W<dZa( gBad ?Eg92( ?G+d1Za.수 hBa+d1 ?AGh49Lh57.수 ?A!fOEh119Eh87( i0 ?Eh119	1	1 i:gr_re_copy	\b"[A-Za-z0-9_]"be i:gr_re_copy	\b"[^A-Za-z0-9_]"be +ei +d2 ` ) ?Oc!A!f:gr_bre	h( Xbe92 +e1 ) Xbeh +e1 +d2 ` ) ?AfEg91( h:gr_posix	\vadbe ?Eh수.수 ?h( +dTh32 +e&h4294967295 ` ) ) ?Ef1( Xbeg +e1 +d1 ?Eg93 f0 ` ) ?Eg91 f1 ?AA!c!fOEg94Eg36( ?!:gr_bre_anchor	adg( Xbe92 +e1 ) ) ?A!c:gr_bre	g( Xbe92 +e1 ) Xbeg +e1 +d1 ) e
+1-gr_bre OOOOOOEa40Ea41Ea123Ea125Ea43Ea63Ea124
+
+1-gr_ascii_lower \iAGa65La90+a32a
+1-gr_ascii_upper \iAGa97La122-a32a
+1-gr_word OOOAGa48La57AG|a32	97L|a32	122Ea95>a127
+4-gr_bounds'a ?&d32.A!bEcZa ?&d16( ?Ab:gr_word	Ba-b1.0 ?A<cZa:gr_word	Bac.0 ) 1
+4-gr_fixed_at'ab ?>Zb-Zac.0 @Zb( fBa+ce gBbe ?A!dDfg.0 ?AdD:gr_ascii_lower	f:gr_ascii_lower	g.0 ) 1
+4-gr_fixed'ab e\B8b0 f&e4 g\!c24 h\!+c24\B8g8 i\!++c24\B8g8\B8g16 j0 ?A&e32OdDZaZh.수 WLdZa( ?>Zh-Zad.수 ?f( ?!:gr_fixed_at	ahdf( +d1 ` ) ) ?!f( j:bf	\vadhi ?Ej수.수 +dj ) j+dZh ?:gr_bounds	adje.|Sd32j ?&e32 ' +d1 ) 수
+5-gr_pred'ab f:rx_contains	abcd ?!e.f g:rx_contains	abc:gr_ascii_lower	d h:rx_contains	abc:gr_ascii_upper	d \i\B8a+c48AAfghOOfgh
+# An anchored VM pass retains the longest valid end offset at one start.
+6-gr_re_at'abc"d gT\B8a16	3 ?>*g3Zd.수 Kdg	1 "h0 hSg1 i0 j1 k:rx_push	d\B8a8g0j l:gr_close	adgkj:gr_position	cef me n수 ?AE\B8d0j:gr_bounds	cemf nm WAl<mZc( o:u4	cm ?Eo수 ' mTo21 p&o2097151 +j1 q0 r0 W<rl( s\B8d+gSr3 tBas u0 ?Et3 u:gr_pred	absp&f4 ?Et6 uDp10 ?u q:rx_push	d\B8a+s8hqj +r1 ) l:gr_close	adhqj:gr_position	cmf ?AE\B8d0j:gr_bounds	cemf nm \=hggh ) n
+5-gr_regex'ab"d f\B8b0 i\!c24 g\!+c24\B8i8 h\!++c24\B8i8\B8i16 ?!O&f4&\B8g24	8( j:rx_search	ghad ?!j.수 ) je WLeZa( k:gr_re_word	ghadefj ?Dk수.|Se32k ?&f32 ' +e1 ) 수
+4-gr_span'ab"c e\B8b64 f수 W e( g\!e24 h0 ?E\B8b104	70	1	1 h:gr_fixed	abed h:gr_regex	abecd ?:gr_earlier	hf fh e\B8g0 ) f
+2-gr_earlier ?Ea수.0 ?Eb수.1 ?DTa32Tb32.<Ta32Tb32 >&a4294967295&b4294967295
+
+# The return mask is selected (bit 0) and error (bit 1) across all inputs.
+1-gr_files"a ?!\B8a8.1 bM\iE\B8a104	70	0	393216 c\B8a48 d0 ?&\B8a0	65536( e:m0	2056 ?!e.2 \Q8a192e ) ?&\B8a0	16777216( e:m0	8 ?!e.2 \Q8a176e ) ?!c( ?&\B8a0	65536( \Q8a0|\B8a0	67108864 ) ?&\B8a0	65536	1	1 d:gr_walk	\b"."ab0 d:gr_file	\b"-"ab0 ) Wc( e\!c16 f\!+c16\B8e8 g:gr_walk	fab0 |dg ?A&d1&\B8a0	8192.0 c\B8e0 ) ?A&d1&\B8a0	8192.0 ?&d2.2 !&d1
+4-gr_walk'ab"c ?:eqb	a\b"-".:gr_file	abc0 e:file_path_kind	a f\B8b0 ?AEd0&f67108864.:gr_dir	abcd ?AGd128OEe2Ee3.:gr_file_error	b\b"directory nesting exceeds 128 at "a ?Ee2( ?&f8388608.0 ?!&f65536.:gr_file_error	b\b"is a directory "a g:gr_dir	abcd ?Eg4.:gr_file_error	b\b"cannot read directory "a .g ) ?AAdEe3!&f131072.0 ?AAEe4!&f268435456Od&f134217728.0 ?AEe3&f65536( g:gr_dir	abcd ?Dg4.g ) ?!:gr_path_allowed	ab0.0 :gr_file	abc!!d
+4-gr_dir'ab"c eM4160 f:f4	ae ?f.4 ?!:gr_path_allowed	ab1( Y:f6	e .0 ) g:gr_visit_dir	bed ?g( Y:f6	e ?Eg1( Y:gr_file_error	b\b"warning: recursive directory loop "a .0 ) .:gr_file_error	b\b"directory visit limit exceeded at "a ) g0 hM1033 iM4096 W1( j:fy	eh ?Ej수( |g:gr_file_error	b\b"cannot read directory "a ' ) ?!j ' kBh0 ?AEk3!&\B8b0	131072 ` l0 ?AEd0&\B8b0	67108864	1	1 l:gr_join	\b""Vh1+j1i l:gr_join	aVh1+j1i ?El수( |g:gr_file_error	b\b"path exceeds 4095 bytes "a ` ) m:gr_walk	Vi0lbc+d1 |gm ?A&g1&\B8b0	8192 ' ) f:f6	e |gS!!f1
+3-gr_join'ab"c dZa ?A!d!Zb.수 e+dZb fAAAdZbDBa-d1	47DBa-d1	92 +ef ?>eZc.수 Kcd	1 ]ga ?f Xcd47 Kc+df	1 KhZb	1 ]ib e
+3-gr_path_allowed'ab d0 @Za( fBae ?OEf47Ef92 d+e1 ) e\vad ?c( f:gr_on_list	e\B8b152 .!f ) :gr_rules	e\B8b120
+2-gr_on_list'a Wb( c\!b16 d\!+b16\B8c8 eM+S+Za1	1S\B8c8	3 f:git_glob_slow	dae0 ?Ef1.1 b\B8c0 ) 0
+3-gr_add_rule'a"b ?>Za65535.:gr_error	b\b"glob exceeds 65535 bytes"\b"" ?Ec2( d0 Kb152	1 d:gr_add	af .\id0	2 ) dM+Za1 Xd0c Kd1	1 Y:b2	af e0 Kb120	1 e:gr_add	dg \ie0	2
+2-gr_pat_exclude'a"b c:gr_add_rule	ab1 !c
+2-gr_rules'a ?!b.1 c\!b17 d!!Bc16 Wb( e\!b17 f-\B8e8	1 g\!+b17f hM+S+Za1	1Sf3 i:git_glob_slow	gah0 ?Ei1 d!Be16 b\B8e0 ) d
+4-gr_file'ab"c eM65568 f:gr_open	ae ?f.:gr_file_error	b\b"cannot open "a g0 ?&\B8b0	512 g0 ?!&\B8b0	512 gOOd&\B8b0	256G\B8b72	2 ?:eqb	a\b"-"( h\B8b88 ?h( i\!h8 j\!+h8\B8i0 .:gr_scan_close	jabecg ) .:gr_scan_close	\b"(standard input)"abecg ) :gr_scan_close	aabecg
+6-gr_scan_close'abc"de gM112 hf ?&\B8c0	536870912 h:gr_tab_width	df \Q8g88h h:gr_context_open	cg ?h( Y:s3	d .2 ) i수 ?AD\B8c8	수:eqb	b\b"-" i:옮	0	0	1 j:gr_fast_candidate	cf ?j	1	1 h:gr_fast_scan	adgj\B8c0 h:gr_scan	acdeg\B8g88 ?AADi수\B8g104!&h2( j:옮	0+i\B8g104	0 ?Ej수 |h2 ) Y:gr_release	Vg0	16 Y:gr_context_close	g j:s3	d ?Oj&h2( Y:gr_file_error	c\b"cannot read "b .|h2 ) h
+6-gr_scan'ab"cde g\B8b0 h\i&g262144	0	10 \Q8e24	1 i0 W1( j0 Ke16	1 j:gr_next	ckh ?Ej수( i2 ' ) ?!j ' ?A!&g1310720!\B8e40( k\B8c24 l++\B8e32j-k\B8c16 ?>l\B8e96( m:gr_new_binary	cejlk \Q8e96l ?m( \Q8e40	1 ?&g2097152 ' ) ) ) k\B8e16 l:gr_consume	abdefj ?El2.2 ?ADk\B8e16G\B8e16\B8b8 \Q8e104+j\B8e32 ?l ' \Q8e24+1\B8e24 \Q8e32+j\B8e32 ) ?i.2 :gr_summary	abef
+6-gr_consume'ab"cd g\i&\B8b0	262144	0	10 h\!\B8d0f iEBh-f1g :gr_process_line	Vh0-fiabcde
+6-gr_process_line'abc"de ?\B8e40.:gr_binary_records	abcdef :gr_record	abcdef
+6-gr_record'abc"de g\B8c0 ?G\B8e16\B8c8.:gr_background	abce h:gr_hit	acd i^h!!&g8 ?!i.:gr_background	abce \Q8e16+1\B8e16 ?&g14336.1 ?&g1024.G\B8e16\B8c8 ?\B8e40( j:gr_binary	b .\ij2	1 ) jA&g16777216!&g16384 ?j( k:gr_context_before	bce ?k.2 ) k:gr_selected	abcdef ?k.2 ?j( \Q8e48\B8e24 \Q8e56\B8c24 ?\B8e56.0 ) G\B8e16\B8c8
+4-gr_background'abc"d e\B8c0 fG\B8d16\B8c8 ?O!&e16777216&e31744.f g\B8d56 ?g( h:gr_context_line	abcd ?h.2 \Q8d56-g1 .AfEg1 ) ?f.1 :gr_save	ad
+4-gr_summary'abc e\B8b0 f\B8c16 g0 ?!&e8192( ?OA&e2048fA&e4096!f g:gr_name	a!!&e524288 ?A&e1024!&e6144( ?d g:gr_filename	ae58 ?!g g:gr_number	f ?!g g:gr_char	10 ) ) ?g.2 !!f
+# File state: record buffer 0/8, selected count 16, line 24, offset 32, binary 40,
+# last emitted line 48, trailing context 56, ring address/slots/bytes 64/72/80,
+# filename and numeric width 88, inspected stream extent 96, byte immediately after the match limit 104.
+6-gr_selected'abc"de g\B8c0 ?&g16384( ?&g8.0 .:gr_spans	abcd\B8e24\B8e32f1 ) h:gr_prefix	bc\B8e24\B8e32f58 ?h.2 ?A&g4194304!&g8	1	1 h:gr_spans	abcd\B8e24\B8e32f0 h:gr_write	a ?h.2 :gr_delimiter	!!&g262144
+
+1-gr_write'a D:wr	aZa
+1-gr_number bM24 c:fn	ba :gr_write	Vb0c
+1-gr_char bM1 Xb0a :gr_write	b
+1-gr_delimiter :gr_char	\ia0	10
+2-gr_name'a O:gr_write	a:gr_delimiter	b
+3-gr_filename'a O:gr_tint	a\b"\x1b[35m\x1b[K"b:gr_sep	b\i&b524288	0c
+6-gr_prefix'ab g\B8b0 hTe1 ?A&e1:gr_filename	agf.2 ?A&g64O:gr_print_number	chg:gr_sep	gf.2 ?A&g128O:gr_print_number	dhg:gr_sep	gf.2 ?AA&g536870912O&e1&g192Df0.:gr_char	9 0
+1-gr_binary'a Y:ew	\b"h0-grep: " Y:ew	a Y:ew	\b": binary file matches\n" 0
+8-gr_spans'abc"d i0 j0 k\B8c0 WLiZa( l:gr_span	acdi ?El수 ' mTl32 n&l4294967295 ?Emn( i+n1 ` ) ?h( ?O:gr_prefix	bce+fmg58O:gr_tint	Vamn\b"\x1b[01;31m\x1b[K"k:gr_delimiter	!!&k262144.2 ) ?!h( ?OOO:gr_write	Vajm:gr_write	\b"\x1b[01;31m\x1b[K":gr_write	Vamn:gr_write	\b"\x1b[m\x1b[K".2 jn ) in ) ?!h.:gr_write	\vaj 0
+
+# One ring per file. Each row stores an owned copy, its length, byte offset and line number.
+2-gr_context_open'a"b c\B8a0 ?O!&c16777216&c31744.0 d\B8a16 \Q8b72d ?!d.0 e:m0	Sd5 ?!e.2 \Q8b64e 0
+1-gr_context_close'a b\B8a64 ?!b.0 c\B8a72 d\!bSc5 @c( fSe5 g\B8df ?g Y:m1	g+1\B8d+f8 ) :m1	bSc5
+2-gr_save'a"b c\B8b64 ?!c.0 d\B8b72 eS%\B8b24d5 f\!+ce32 g\B8f0 h\B8b80 ?g( i\B8f8 Y:m1	g+i1 -hi \Q8f0	0 ) \Q8b80h ?>Za-67108864h.2 i:m0	+Za1 ?!i.2 j\!iZa Y:b2	aj \Q8f0i \Q8f8Za \Q8f16\B8b32 \Q8f24\B8b24 \Q8b80+hZa 0
+4-gr_context_line'abc"d ?O:gr_prefix	bc\B8d24\B8d32\B8d88	45O:gr_write	a:gr_delimiter	!!&\B8c0	262144.2 \Q8d48\B8d24 0
+3-gr_context_before'ab"c d\B8c24 e\B8c72 f\i<d+e1	1-de g+1\B8c48 ?<fg fg h\!\B8b176	8 ?AABh0O!\B8c48>fg!&\B8b0	33554432( i:gr_group	b ?i.2 ) Xh0	1 ?!e.0 i\!\B8c64Se5 W<fd( jS%fe5 k\B8i+j24 ?Dkf.2 l\!\B8ij\B8i+j8 ?O:gr_prefix	abf\B8i+j16\B8c88	45O:gr_write	l:gr_delimiter	!!&\B8b0	262144.2 +f1 ) 0
+1-gr_group'a b\B8a184 ?!b.O:gr_tint	\b"--"\b"\x1b[36m\x1b[K"\B8a0:gr_delimiter	!!&\B8a0	262144 c\!b8 d\!+b8\B8c0 O:gr_tint	d\b"\x1b[36m\x1b[K"\B8a0:gr_delimiter	!!&\B8a0	262144
+
+# POSIX character classes use the C locale's byte ranges.
+3-gr_posix'a"b ?<Za2.0 ?DBa1	58( ?OEBa1	46EBa1	61.수 .0 ) d:gr_byte	a2	58 ?OG+d1ZaDBa+d1	93.수 e:gr_posix_name	Va2dbc ?Ee수.e |S+d2	32e
+3-gr_posix_name'a"b ?:eqb	a\b"alnum".:gr_re_copy	\b"A-Za-z0-9"bc ?:eqb	a\b"alpha".:gr_re_copy	\b"A-Za-z"bc ?:eqb	a\b"blank".:gr_re_copy	\b"\\x09 "bc ?:eqb	a\b"cntrl".:gr_re_copy	\b"\\x00-\\x1f\\x7f"bc ?:eqb	a\b"digit".:gr_re_copy	\b"0-9"bc ?:eqb	a\b"graph".:gr_re_copy	\b"!-~"bc ?:eqb	a\b"lower".:gr_re_copy	\b"a-z"bc ?:eqb	a\b"print".:gr_re_copy	\b" -~"bc ?:eqb	a\b"punct".:gr_re_copy	\b"!-/:-@\\x5b-\\x60\\x7b-\\x7e"bc ?:eqb	a\b"space".:gr_re_copy	\b"\\x09-\\x0d "bc ?:eqb	a\b"upper".:gr_re_copy	\b"A-Z"bc ?:eqb	a\b"xdigit".:gr_re_copy	\b"0-9A-Fa-f"bc 수
+3-gr_re_copy'a"b Kbc	1 KeZa	1 ]fa Za
+
+# Additional zero-width Thompson states handle word-boundary assertions.
+1-gr_boundary ?Ea98.7 ?Ea66.8 ?Ea60.9 ?Ea62.10 0
+1-gr_regex_bounds'a ?<Za2.0 @-Za1( ?AEBab92:gr_boundary	Ba+b1.1 ) 0
+5-gr_rx_atom'a"bc ?AA<+e1ZaEBae92:gr_boundary	Ba+e1( Xbd:gr_boundary	Ba+e1 Xb+d64	1 \Q8b+d72	0 \Q8b+d8+d64 .+e2 ) :rx_atom	abcde
+3-gr_position'a dAb:gr_word	Ba-b1 eA<bZa:gr_word	Bab |||||Eb0SAEbZa!&c34359738368	1S^de2SEde3SA!de4SAd!e5
+4-gr_rx_compile'a"bcd ?OO<Zb64<Zc40<Zd8.수 \Q8b0	0 \Q8b24	0 \Q8d0	8 @4	1 \Q8cSe3	0 e0 f0 g64 W<eZa( hBae ?Eh40( ?>+f80Zc.수 +e1 ?AA<+e1ZaEBae63EBa+e1	58 +e2 +f40 \Q8cf0 \Q8c+f8	0 \Q8c+f16	0 \Q8c+f24	0 \Q8c+f32g ` ) ?Eh124( g:rx_merge	bcfg ?Eg수.수 +e1 ` ) i0 j0 kg ?Eh41( ?!f.수 g:rx_merge	bcfg ?Eg수.수 i\B8c+f16 j\B8c+f24 k\B8c+f32 -f40 +e1 ) ?Dh41( ?OOOEh42Eh43Eh63Eh123.수 ?>+g128Zb.수 ig j+g64 e:gr_rx_atom	abdge ?Ee수.수 +g128 ) lM40 \Q8l0e \Q8l8k \Q8l16g \Q8l24i \Q8l32j m:rx_quantify	abl ?m.수 e\B8l0 g\B8l16 i\B8l24 j\B8l32 n\B8cf ?n( \Q8b+\B8c+f8	8i ) ?!n \Q8cfi \Q8c+f8j ) ?f.수 g:rx_merge	bc0g ?Eg수.수 \Q8b+\B8c24	8	0 \Q8b8\B8c16 \Q8b16g g
+6-gr_close'a"b g0 W<gd( h\B8b+cSg3 iBah ?OOOEi1AEi4&f1AEi5&f2AAGi7Li10&fS1-i5 d:rx_push	b\B8a+h8cde ?Ei2( d:rx_push	b\B8a+h8cde d:rx_push	b\B8a+h16cde ) +g1 ) d
+
+# Color wraps individual fields and nonempty matching spans.
+3-gr_tint'ab ?!&c4194304.:gr_write	a OO:gr_write	b:gr_write	a:gr_write	\b"\x1b[m\x1b[K"
+2-gr_sep ?!b.:gr_char	b cM1 Xc0b :gr_tint	c\b"\x1b[36m\x1b[K"a
+3-gr_print_number dM24 e:fn	da ?<eb( f\b"                    " g:gr_write	Vf0-be ?g.2 ) :gr_tint	Vd0e\b"\x1b[32m\x1b[K"c
+2-gr_tab_width'a c\B8a0 d:옮	c0	1 ?Ed수.|b38 e:옮	c0	2 Y:옮	cd0 ?Ee수.|b38 fM24 g:fn	fe |bSg1
+
+3-gr_bre_anchor'a ?Ec94( ?!b.1 dBa-b1 .AOEd40Ed124:gr_escaped	a-b1 ) ?E+b1Za.1 ?G+b2Za.0 ?DBa+b1	92.0 dBa+b2 OEd41Ed124
+2-gr_escaped'a c0 WAbEBa-b1	92( c^c1 -b1 ) c
+6-gr_binary_records'abc"de g0 W1( h:gr_byte	ag0 i:gr_record	Vaghbcdef ?i.i ?EhZa.0 g+h1 ) 0
+
+3-gr_hit'ab"c ?&\B8b0	52( d:gr_span	abc0 .Dd수 ) ?E\B8b104	70.:gr_hit_fixed	ab d\B8b64 Wd( e\!d24 f\!+d24\B8e8 g\!++d24\B8e8\B8e16 h0 ?&\B8f24	8( h:gr_regex	abdc0 ?Dh수.1 ) ?!&\B8f24	8( h:rx_search	fgac ?Eh1.1 ) d\B8e0 ) 0
+
+# When a longest match crosses a word boundary, GNU's exact-search retry
+# shortens the subject by the current search cursor and disables its final anchor.
+7-gr_re_word'abc"d ?O!&f16&f32.:gr_re_at	abcdef ?Ae:gr_word	Bc-e1.수 h&f~16 i:gr_re_at	abcdeh WDi수( ?:gr_bounds	ceif.i ?Li+g1.수 j-i+g1 ?<je.수 i:gr_re_at	abVc0jde|h34359738368 ) 수
+
+# Scan each filled stream buffer once. A record that crosses a refill gap
+# also covers chunks that the buffered reader has already released.
+5-gr_new_binary'ab f:gr_byte	Va32+e32	0	0 ?Dfe.1 ?L-de\B8b96.0 g\!\B8b0c D:gr_byte	g0	0c
+2-gr_hit_fixed'ab c\B8b64 Wc( d\!c24 e\!+c24\B8d8 f\!++c24\B8d8\B8d16 g:bf	aef ?Dg수.1 c\B8d0 ) 0
+
+# The single-needle fixed-string path keeps the scanner's hot loop small.
+# Other modes, including multi-file output and inverted search, use gr_scan.
+2-gr_fast_candidate'a ?Ob&\B8a0~1048640.0 ?D\B8a104	70.0 ?D\B8a8	수.0 c\B8a64 ?!c.0 d\!c24 ?\B8d0.0 e\!+c24\B8d8 ?D:gr_byte	e0	0Ze.0 c
+5-gr_fast_scan'a"bc f\!d24 g\!+d24\B8f8 h\!++d24\B8f8\B8f16 i1 j0 k0 W1( l0 Kc16	1 l:gr_next	bm10 ?El수.2 ?!l.j m\!\B8c0l ?A!&e1048576!\B8c40( n\B8b24 o++kl-n\B8b16 ?>o\B8c96( p:gr_new_binary	bclon \Q8c96o ?p \Q8c40	1 ) ) n:bf	mgh ?Dn수( ?\B8c40( Y:gr_binary	a .1 ) o:gr_fast_emit	mi&e64 ?o.2 j1 ) +i1 +kl ) j
+3-gr_fast_emit'a ?c( dM24 e:fn	db Xde58 f:iz	Vd0+e1a ?Df++e1Za.2 ) ?!c( d:gr_write	a ?d.2 ) ?DBa-Za1	10.:gr_char	10 0
+
+# Linux directory streams expose a descriptor at 56; Windows uses a find handle.
+# Store only active ancestor identities. The visit limit also bounds hosts
+# where the directory stream has no stat-compatible descriptor.
+3-gr_visit_dir'ab d\B8a192 ?!d.2 e\!d2056 f\B8e2048 ?Gf100000.2 \Q8e2048+f1 g\B8b56 ?!g.0 hM144 \Q8h0g i:_h0_host_file_meta	\b""h14 ?i.0 @c( kSj4 ?AE\B8ek\B8h0E\B8e+k8\B8h8.1 ) jSc4 \Q8ej\B8h0 \Q8e+j8\B8h8 0

@@ -28,4 +28,12 @@ if "$BIN" -Fn "NO_SUCH_TOKEN" "$tmp/log.txt" >/dev/null; then
   exit 1
 fi
 echo "  [PASS] no-match returns exit 1"
+if command -v python3 >/dev/null; then
+  suite="$(cd -- "$(dirname -- "$0")" && pwd)/test-grep.py"
+  if [[ $(grep --version 2>/dev/null) == *"GNU grep"* ]]; then
+    python3 -B "$suite" "$BIN" --reference "$(command -v grep)"
+  else
+    python3 -B "$suite" "$BIN"
+  fi
+fi
 echo "ALL h0-grep EQUIVALENCE TESTS PASSED!"
