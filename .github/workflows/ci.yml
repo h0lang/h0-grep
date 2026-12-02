@@ -13,10 +13,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: h0lang/h0
+          ref: 40773e91093de4433e61536b7ca5fa45a6f19289
           path: _h0
+          persist-credentials: false
       - name: Build static Linux x64 binary (18.8 KB, zero deps)
         run: |
           chmod +x _h0/h0 _h0/bootstrap/seed/h0-linux-x64
@@ -36,10 +41,15 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: h0lang/h0
+          ref: 40773e91093de4433e61536b7ca5fa45a6f19289
           path: _h0
+          persist-credentials: false
       - name: Build standalone Windows PE binary
         shell: cmd
         run: _h0\h0.cmd build src\h0-grep.h0 -o h0-grep.exe
@@ -48,7 +58,7 @@ jobs:
         run: |
           "alpha`nbeta ERROR 2`ngamma`n" | Set-Content -NoNewline log.txt
           $out = (.\h0-grep.exe -Fn ERROR log.txt | Out-String).Trim()
-          if ($out -ne "2:beta ERROR 2") { throw "unexpected: $out" }
+          if ($LASTEXITCODE -ne 0 -or $out -ne "2:beta ERROR 2") { throw "unexpected: $out" }
           Write-Host "Windows h0-grep.exe PASSED ($((Get-Item h0-grep.exe).Length) bytes)"
       - uses: actions/upload-artifact@v4
         with:
