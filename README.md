@@ -9,6 +9,43 @@
 
 The native H0 compiler builds a standalone Linux x64 or Windows x64 executable from `src/h0-grep.h0`. The search engine uses H0's standard byte, stream, and regex routines.
 
+## Install a prebuilt executable
+
+[v0.2.1](https://github.com/h0lang/h0-grep/releases/tag/v0.2.1) provides standalone Linux x64 and Windows x64 executables. Running them does not require H0, Python, Node.js or a package manager. Download the matching executable and `SHA256SUMS.txt` from that release and verify its checksum before running it.
+
+Linux x64, from a new working directory:
+
+```sh
+curl -fLO https://github.com/h0lang/h0-grep/releases/download/v0.2.1/h0-grep-linux-x64
+curl -fLO https://github.com/h0lang/h0-grep/releases/download/v0.2.1/SHA256SUMS.txt
+grep '  h0-grep-linux-x64$' SHA256SUMS.txt | sha256sum -c - &&
+chmod +x h0-grep-linux-x64 &&
+./h0-grep-linux-x64 --version &&
+printf 'ok\nERROR example\n' | ./h0-grep-linux-x64 -Fn ERROR
+```
+
+PowerShell on Windows x64, from a new working directory:
+
+```powershell
+& {
+    $ErrorActionPreference = 'Stop'
+    Invoke-WebRequest https://github.com/h0lang/h0-grep/releases/download/v0.2.1/h0-grep-windows-x64.exe -OutFile h0-grep-windows-x64.exe
+    Invoke-WebRequest https://github.com/h0lang/h0-grep/releases/download/v0.2.1/SHA256SUMS.txt -OutFile SHA256SUMS.txt
+    $sumLine = Get-Content .\SHA256SUMS.txt | Where-Object { $_ -match '  h0-grep-windows-x64.exe$' }
+    if (@($sumLine).Count -ne 1) { throw 'Expected exactly one executable checksum' }
+    $expected = ($sumLine -split '\s+')[0]
+    if ((Get-FileHash .\h0-grep-windows-x64.exe -Algorithm SHA256).Hash -ine $expected) { throw 'Checksum mismatch' }
+    .\h0-grep-windows-x64.exe --version
+    "ok`nERROR example" | .\h0-grep-windows-x64.exe -Fn ERROR
+}
+```
+
+The version output is `h0-grep 0.2.1`; the search example prints `2:ERROR example`. The executable filenames above differ from the shorter `h0-grep` command used below. Rename the executable to `h0-grep.exe` on Windows or `h0-grep` on Linux, then add its directory to your `PATH` to use that shorter command.
+
+### v0.2.1 change
+
+Whole-word searches now preserve a valid empty match when a longer candidate crosses a word boundary. For example, `-Ew '[^a]{0,2}'` selects a line containing ` a`; with `-o`, it still returns success while printing no empty match. See [the fix and regression cases](https://github.com/h0lang/h0-grep/pull/4).
+
 ## Usage
 
 ```sh
