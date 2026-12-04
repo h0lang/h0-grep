@@ -51,6 +51,7 @@ def assert_case(executable, cwd, arguments, data, code, stdout, stderr=None):
 
 def golden(executable, cwd):
     cases = [
+        (["--version"], None, 0, b"h0-grep 0.2.1\n"),
         (["ERROR"], DATA, 0, b"xx ERROR aa\n"),
         (["-Fn", "ERROR", "a.txt"], None, 0, b"2:xx ERROR aa\n"),
         (["-in", "error"], DATA, 0, b"2:xx ERROR aa\n3:ok error 12\n"),
