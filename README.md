@@ -37,7 +37,7 @@ if ((Get-FileHash .\h0-grep-windows-x64.exe -Algorithm SHA256).Hash -ine $expect
 "ok`nERROR example" | .\h0-grep-windows-x64.exe -Fn ERROR
 ```
 
-The version output is `h0-grep 0.2.1`; the search example prints `2:ERROR example`. The executable filenames above differ from the shorter `h0-grep` command used below. Rename or add the executable to your `PATH` if you want to use that shorter command.
+The version output is `h0-grep 0.2.1`; the search example prints `2:ERROR example`. The executable filenames above differ from the shorter `h0-grep` command used below. Rename the executable to `h0-grep.exe` on Windows or `h0-grep` on Linux, then add its directory to your `PATH` to use that shorter command.
 
 ### v0.2.1 change
 
