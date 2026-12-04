@@ -27,14 +27,17 @@ printf 'ok\nERROR example\n' | ./h0-grep-linux-x64 -Fn ERROR
 PowerShell on Windows x64, from a new working directory:
 
 ```powershell
-Invoke-WebRequest https://github.com/h0lang/h0-grep/releases/download/v0.2.1/h0-grep-windows-x64.exe -OutFile h0-grep-windows-x64.exe
-Invoke-WebRequest https://github.com/h0lang/h0-grep/releases/download/v0.2.1/SHA256SUMS.txt -OutFile SHA256SUMS.txt
-$sumLine = Get-Content .\SHA256SUMS.txt | Where-Object { $_ -match '  h0-grep-windows-x64.exe$' }
-if (@($sumLine).Count -ne 1) { throw 'Expected exactly one executable checksum' }
-$expected = ($sumLine -split '\s+')[0]
-if ((Get-FileHash .\h0-grep-windows-x64.exe -Algorithm SHA256).Hash -ine $expected) { throw 'Checksum mismatch' }
-.\h0-grep-windows-x64.exe --version
-"ok`nERROR example" | .\h0-grep-windows-x64.exe -Fn ERROR
+& {
+    $ErrorActionPreference = 'Stop'
+    Invoke-WebRequest https://github.com/h0lang/h0-grep/releases/download/v0.2.1/h0-grep-windows-x64.exe -OutFile h0-grep-windows-x64.exe
+    Invoke-WebRequest https://github.com/h0lang/h0-grep/releases/download/v0.2.1/SHA256SUMS.txt -OutFile SHA256SUMS.txt
+    $sumLine = Get-Content .\SHA256SUMS.txt | Where-Object { $_ -match '  h0-grep-windows-x64.exe$' }
+    if (@($sumLine).Count -ne 1) { throw 'Expected exactly one executable checksum' }
+    $expected = ($sumLine -split '\s+')[0]
+    if ((Get-FileHash .\h0-grep-windows-x64.exe -Algorithm SHA256).Hash -ine $expected) { throw 'Checksum mismatch' }
+    .\h0-grep-windows-x64.exe --version
+    "ok`nERROR example" | .\h0-grep-windows-x64.exe -Fn ERROR
+}
 ```
 
 The version output is `h0-grep 0.2.1`; the search example prints `2:ERROR example`. The executable filenames above differ from the shorter `h0-grep` command used below. Rename the executable to `h0-grep.exe` on Windows or `h0-grep` on Linux, then add its directory to your `PATH` to use that shorter command.
