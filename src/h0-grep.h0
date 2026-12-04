@@ -124,7 +124,7 @@
 
 # When a longest match crosses a word boundary, GNU's exact-search retry
 # shortens the subject by the current search cursor and disables its final anchor.
-7-gr_re_word'abc"d ?O!&f16&f32.:gr_re_at	abcdef ?Ae:gr_word	Bc-e1.수 h&f~16 i:gr_re_at	abcdeh WDi수( ?:gr_bounds	ceif.i ?Li+g1.수 j-i+g1 ?<je.수 i:gr_re_at	abVc0jde|h34359738368 ) 수
+7-gr_re_word'abc"d ?O!&f16&f32.:gr_re_at	abcdef ?Ae:gr_word	Bc-e1.수 h&f~16 i:gr_re_at	abcdeh WDi수( ?:gr_bounds	ceif.i ?<i+g1.수 j-i+g1 ?<je.수 i:gr_re_at	abVc0jde|h34359738368 ) 수
 
 # Scan each filled stream buffer once. A record that crosses a refill gap
 # also covers chunks that the buffered reader has already released.
