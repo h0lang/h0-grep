@@ -14,13 +14,13 @@ COLOR = b"\x1b[01;31m\x1b[Kabc\x1b[m\x1b[K"
 BINARY_ACROSS_REFILLS = b"a" * 70000 + b"\x00" + b"b" * 70000 + b"ERROR\n"
 
 
-def invoke(executable, arguments, cwd, data):
+def invoke(executable, arguments, cwd, data, *, timeout=8):
     env = dict(os.environ, LC_ALL="C")
     for name in ("GREP_OPTIONS", "GREP_COLOR", "GREP_COLORS", "POSIXLY_CORRECT"):
         env.pop(name, None)
     return subprocess.run(
         [str(executable), *arguments], input=data, capture_output=True,
-        env=env, cwd=cwd, timeout=8,
+        env=env, cwd=cwd, timeout=timeout,
     )
 
 
@@ -51,7 +51,7 @@ def assert_case(executable, cwd, arguments, data, code, stdout, stderr=None):
 
 def golden(executable, cwd):
     cases = [
-        (["--version"], None, 0, b"h0-grep 0.2.1\n"),
+        (["--version"], None, 0, b"h0-grep 0.2.2\n"),
         (["ERROR"], DATA, 0, b"xx ERROR aa\n"),
         (["-Fn", "ERROR", "a.txt"], None, 0, b"2:xx ERROR aa\n"),
         (["-in", "error"], DATA, 0, b"2:xx ERROR aa\n3:ok error 12\n"),
@@ -136,6 +136,43 @@ def golden(executable, cwd):
     print(f"{len(cases)} native regression cases passed")
 
 
+def check_record_capacity(executable, cwd):
+    cap = 64 * 1024 * 1024
+    payload = b"a" * (cap + 1)
+    # -Fc uses the ordinary scanner; a plain absent -F pattern uses its fast path.
+    # A separator, when present, counts toward the unchanged raw-record limit.
+    cases = [
+        (["-Fc", "a"], cap - 1, b"", 0, b"1\n"),
+        (["-Fc", "a"], cap, b"", 0, b"1\n"),
+        (["-Fc", "a"], cap + 1, b"", 2, b""),
+        (["-F", "z"], cap, b"", 1, b""),
+        (["-F", "z"], cap + 1, b"", 2, b""),
+        (["-zFc", "a"], cap, b"", 0, b"1\n"),
+        (["-Fc", "a"], cap - 1, b"\n", 0, b"1\n"),
+        (["-Fc", "a"], cap, b"\n", 2, b""),
+        (["-zFc", "a"], cap - 1, b"\0", 0, b"1\n"),
+        (["-zFc", "a"], cap, b"\0", 2, b""),
+    ]
+    for arguments, length, delimiter, code, stdout in cases:
+        result = invoke(executable, arguments, cwd, payload[:length] + delimiter, timeout=30)
+        assert (result.returncode, result.stdout) == (code, stdout), (
+            arguments, length, delimiter, result.returncode, result.stdout, result.stderr
+        )
+        if code == 2:
+            assert b"cannot read" in result.stderr, (arguments, result.stderr)
+        else:
+            assert not result.stderr, (arguments, result.stderr)
+    if os.name != "nt":
+        path = cwd / "capacity-stdin.bin"
+        path.write_bytes(payload[:cap])
+        with path.open("rb") as source:
+            result = subprocess.run([str(executable), "-m1", "-Fc", "a"], stdin=source,
+                                    capture_output=True, cwd=cwd, timeout=30)
+            assert (result.returncode, result.stdout, result.stderr) == (0, b"1\n", b""), result
+            assert source.tell() == cap, "exact-cap EOF lookahead moved seekable stdin"
+    print(f"{len(cases)} record-capacity regressions and supported seekable EOF position passed")
+
+
 def check_input_position(executable, cwd):
     if os.name == "nt":
         return
@@ -196,6 +233,7 @@ def main():
         root = Path(folder)
         fixtures(root)
         golden(args.executable.resolve(), root)
+        check_record_capacity(args.executable.resolve(), root)
         check_input_position(args.executable.resolve(), root)
         if args.reference:
             differential(args.executable.resolve(), args.reference.resolve(), root)
