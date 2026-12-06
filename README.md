@@ -11,13 +11,13 @@ The native H0 compiler builds a standalone Linux x64 or Windows x64 executable f
 
 ## Install a prebuilt executable
 
-[v0.2.2](https://github.com/h0lang/h0-grep/releases/tag/v0.2.2) provides standalone Linux x64 and Windows x64 executables. Running them does not require H0, Python, Node.js or a package manager. Download the matching executable and `SHA256SUMS.txt` from that release and verify its checksum before running it.
+[v0.2.3](https://github.com/h0lang/h0-grep/releases/tag/v0.2.3) provides standalone Linux x64 and Windows x64 executables. Running them does not require H0, Python, Node.js or a package manager. Download the matching executable and `SHA256SUMS.txt` from that release and verify its checksum before running it.
 
 Linux x64, from a new working directory:
 
 ```sh
-curl -fLO https://github.com/h0lang/h0-grep/releases/download/v0.2.2/h0-grep-linux-x64
-curl -fLO https://github.com/h0lang/h0-grep/releases/download/v0.2.2/SHA256SUMS.txt
+curl -fLO https://github.com/h0lang/h0-grep/releases/download/v0.2.3/h0-grep-linux-x64
+curl -fLO https://github.com/h0lang/h0-grep/releases/download/v0.2.3/SHA256SUMS.txt
 grep '  h0-grep-linux-x64$' SHA256SUMS.txt | sha256sum -c - &&
 chmod +x h0-grep-linux-x64 &&
 ./h0-grep-linux-x64 --version &&
@@ -29,8 +29,8 @@ PowerShell on Windows x64, from a new working directory:
 ```powershell
 & {
     $ErrorActionPreference = 'Stop'
-    Invoke-WebRequest https://github.com/h0lang/h0-grep/releases/download/v0.2.2/h0-grep-windows-x64.exe -OutFile h0-grep-windows-x64.exe
-    Invoke-WebRequest https://github.com/h0lang/h0-grep/releases/download/v0.2.2/SHA256SUMS.txt -OutFile SHA256SUMS.txt
+    Invoke-WebRequest https://github.com/h0lang/h0-grep/releases/download/v0.2.3/h0-grep-windows-x64.exe -OutFile h0-grep-windows-x64.exe
+    Invoke-WebRequest https://github.com/h0lang/h0-grep/releases/download/v0.2.3/SHA256SUMS.txt -OutFile SHA256SUMS.txt
     $sumLine = Get-Content .\SHA256SUMS.txt | Where-Object { $_ -match '  h0-grep-windows-x64.exe$' }
     if (@($sumLine).Count -ne 1) { throw 'Expected exactly one executable checksum' }
     $expected = ($sumLine -split '\s+')[0]
@@ -40,7 +40,15 @@ PowerShell on Windows x64, from a new working directory:
 }
 ```
 
-The version output is `h0-grep 0.2.2`; the search example prints `2:ERROR example`. The executable filenames above differ from the shorter `h0-grep` command used below. Rename the executable to `h0-grep.exe` on Windows or `h0-grep` on Linux, then add its directory to your `PATH` to use that shorter command.
+The version output is `h0-grep 0.2.3`; the search example prints `2:ERROR example`. The executable filenames above differ from the shorter `h0-grep` command used below. Rename the executable to `h0-grep.exe` on Windows or `h0-grep` on Linux, then add its directory to your `PATH` to use that shorter command.
+
+### v0.2.3 change
+
+Bracket expressions now accept a literal closing bracket as their first list item,
+including after a leading negation. For example, `[]]` selects a line containing
+`]`, and `[^]]` selects a different character. BRE and ERE use the same fix.
+The native regression suite covers 12 valid cases and two incomplete-class
+controls. See [the source fix and validation](https://github.com/h0lang/h0-grep/pull/7).
 
 ### v0.2.2 change
 
