@@ -136,6 +136,34 @@ def golden(executable, cwd):
     print(f"{len(cases)} native regression cases passed")
 
 
+
+def check_literal_closing_bracket(executable, cwd):
+    # A first list item ] is literal, including after the optional negation.
+    cases = [
+        (['-E', '[]]'], b']\na\n[]\n', 0, b']\n[]\n'),
+        (['-G', '[]]'], b']\na\n[]\n', 0, b']\n[]\n'),
+        (['-Eo', '[]a]+'], b']a\nb\n]aa]\n', 0, b']a\n]aa]\n'),
+        (['-Go', '[]a]*'], b'a]b\n]]\n', 0, b'a]\n]]\n'),
+        (['-Eo', '[^]a]+'], b']ab cb\n]a\nz]\n', 0, b'b cb\nz\n'),
+        (['-Go', '[^]]*'], b'a]b\n]]\n', 0, b'a\nb\n'),
+        (['-Eo', '[][:digit:]]+'], b'aa]12bb3\n', 0, b']12\n3\n'),
+        (['-Go', '[^][:digit:]]*'], b'a]12b3\n', 0, b'a\nb\n'),
+        (['-Eo', '[]-a]+'], b']^_`a\nb\n', 0, b']^_`a\n'),
+        (['-E', '[]]a+'], b']aa\n]b\n', 0, b']aa\n'),
+        (['-Eo', '[^^]+'], b'a^^b\n', 0, b'a\nb\n'),
+        (['-Eo', '[^]^]+'], b']a^b\n', 0, b'a\nb\n'),
+    ]
+    for arguments, data, code, stdout in cases:
+        result = invoke(executable, arguments, cwd, data)
+        assert (result.returncode, result.stdout, result.stderr) == (code, stdout, b""), (
+            arguments, result.returncode, result.stdout, result.stderr, code, stdout
+        )
+    for pattern in ("[]", "[^]"):
+        result = invoke(executable, ["-E", pattern], cwd, b"]a\n")
+        assert result.returncode == 2 and result.stdout == b"" and b"invalid regular expression" in result.stderr, result
+    print(f"{len(cases)} literal-closing-bracket and 2 invalid-class regressions passed")
+
+
 def check_record_capacity(executable, cwd):
     cap = 64 * 1024 * 1024
     payload = b"a" * (cap + 1)
@@ -233,6 +261,7 @@ def main():
         root = Path(folder)
         fixtures(root)
         golden(args.executable.resolve(), root)
+        check_literal_closing_bracket(args.executable.resolve(), root)
         check_record_capacity(args.executable.resolve(), root)
         check_input_position(args.executable.resolve(), root)
         if args.reference:

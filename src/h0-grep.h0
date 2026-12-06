@@ -40,7 +40,9 @@
 1-gr_compile"a b\B8a32 ?!b.0 ?E\B8a104	70.:gr_compile_fixed	ab cM1048576 dM163840 eM524288 Wb( f\!b16 g\!+b16\B8f8 ?>Zg65536.:gr_error	a\b"regular expression exceeds 65536 bytes"\b"" hM+64SZg3 i:gr_normalize	ghE\B8a104	69 ?Ei수.:gr_error	a\b"unsupported regular expression "g j:gr_rx_compile	Vh0icde ?Ej수.:gr_error	a\b"invalid regular expression "g \Q8c24|4S:gr_regex_bounds	Vh0i3 k:gr_store	Vc0jVe0\B8e0a ?!k.2 b\B8f0 ) 0
 2-gr_compile_fixed"a Wb( c\!b16 d\!+b16\B8c8 ?>Zd65536.:gr_error	a\b"fixed pattern exceeds 65536 bytes"\b"" eM+2SZd1 Y:bs	de f:gr_store	dea ?!f.2 b\B8c0 ) 0
 3-gr_store'ab"c d++24ZaZb e:m0	d ?!e.0 f\!ed \Q8f0\B8c64 \Q8f8Za \Q8f16Zb Kf24	1 KhZa	1 ]ia Kf+24Za	1 ]hb \Q8c64e 1
-3-gr_normalize'a"b d0 e0 f0 W<dZa( gBad ?Eg92( ?G+d1Za.수 hBa+d1 ?AGh49Lh57.수 ?A!fOEh119Eh87( i0 ?Eh119	1	1 i:gr_re_copy	\b"[A-Za-z0-9_]"be i:gr_re_copy	\b"[^A-Za-z0-9_]"be +ei +d2 ` ) ?Oc!A!f:gr_bre	h( Xbe92 +e1 ) Xbeh +e1 +d2 ` ) ?AfEg91( h:gr_posix	\vadbe ?Eh수.수 ?h( +dTh32 +e&h4294967295 ` ) ) ?Ef1( Xbeg +e1 +d1 ?Eg93 f0 ` ) ?Eg91 f1 ?AA!c!fOEg94Eg36( ?!:gr_bre_anchor	adg( Xbe92 +e1 ) ) ?A!c:gr_bre	g( Xbe92 +e1 ) Xbeg +e1 +d1 ) e
+# Class state: 0 outside, 2 first item, 3 after leading negation, 1 later items.
+# A first-item closing bracket is literal; escape it for the shared regex parser.
+3-gr_normalize'a"b d0 e0 f0 W<dZa( gBad ?Eg92( ?G+d1Za.수 hBa+d1 ?AGh49Lh57.수 ?A!fOEh119Eh87( i0 ?Eh119	1	1 i:gr_re_copy	\b"[A-Za-z0-9_]"be i:gr_re_copy	\b"[^A-Za-z0-9_]"be +ei +d2 ` ) ?Oc!A!f:gr_bre	h( Xbe92 +e1 ) Xbeh +e1 +d2 ?f f1 ` ) ?AfEg91( h:gr_posix	\vadbe ?Eh수.수 ?h( +dTh32 +e&h4294967295 f1 ` ) ) ?f( ?AEf2Eg94( Xbeg +e1 +d1 f3 ` ) hAOEf2Ef3Eg93 ?h( Xbe92 +e1 ) Xbeg +e1 +d1 f1 ?AEg93!h f0 ` ) ?Eg91 f2 ?AA!c!fOEg94Eg36( ?!:gr_bre_anchor	adg( Xbe92 +e1 ) ) ?A!c:gr_bre	g( Xbe92 +e1 ) Xbeg +e1 +d1 ) e
 1-gr_bre OOOOOOEa40Ea41Ea123Ea125Ea43Ea63Ea124
 
 1-gr_ascii_lower \iAGa65La90+a32a
